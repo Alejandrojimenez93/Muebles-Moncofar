@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muebles Moncofar - Tu hogar, tu estilo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABLES Y RESET MODERNO */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --background-light: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* HEADER SECTION */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            width: 100%;
+            left: 0;
+            right: 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 180px;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex: 1;
+        }
+      
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon:hover {
+            background: var(--background-light);
+            color: var(--secondary-color);
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* IMAGEN HERO MEJORADA */
+        .hero-image-container {
+            position: relative;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(44, 62, 80, 0.4) 0%, rgba(231, 76, 60, 0.3) 100%);
+            border-radius: var(--border-radius);
+            opacity: 0.7;
+        }
+        
+        /* LOCATION SECTION */
+        .location-section {
+            padding: 5rem 0;
+            background: var(--background-light);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        /* MAPA MEJORADO */
+        .map-wrapper {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+        }
+
+        .responsive-map {
+            width: 100%;
+            height: 400px;
+            border: none;
+            display: block;
+        }
+        
+        /* PRODUCTS SECTION */
+        .products-section {
+            padding: 4rem 0;
+            background: var(--background-light);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* TARJETA DE PRODUCTO INDIVIDUAL */
+        .product-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* GALERÍA DE IMÁGENES PARA PRODUCTOS */
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .gallery-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .gallery-slide {
+            min-width: 100%;
+            height: 100%;
+        }
+        
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .gallery-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .gallery-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+        
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gallery-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .gallery-prev {
+            left: 10px;
+        }
+        
+        .gallery-next {
+            right: 10px;
+        }
+
+        /* INFORMACIÓN DEL PRODUCTO */
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .product-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-features {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .product-features li {
+            margin-bottom: 0.5rem;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .product-btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        /* CONTACT SECTION */
+        .contact-form {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* FOOTER SECTION */
+        .footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 0;
+            margin-top: 4rem;
+        } 
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            padding: 1.5rem;
+        }
+
+        .footer-title {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .legal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .legal-link {
+            background: none;
+            border: 2px solid var(--secondary-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .legal-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        } 
+        
+        .legal-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .legal-content h4 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .company-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .company-info p {
+            margin: 0.5rem 0;
+        }
+        
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }  
+        
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* ANIMACIONES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .location-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            /* PRODUCTOS - 2 COLUMNAS EN TABLET */
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .gallery-container {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .legal-links {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .contact-item {
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            /* PRODUCTOS - 3 COLUMNAS EN ESCRITORIO */
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+            
+            .gallery-container {
+                height: 300px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            /* PRODUCTOS - 4 COLUMNAS EN ESCRITORIO GRANDE */
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            /* PRODUCTOS - 1 COLUMNA EN MÓVIL PEQUEÑO */
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer {
+                padding: 2rem 0 0;
+            }
+            
+            .footer-section {
+                padding: 1rem;
+            }
+            
+            .legal-link {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }  
+        }
+    </style>
+<style type="text/css">
+
+
+</style>
+<script>
+// Escribir aqui el código Javascript
+</script>
+</head>
+  
+<body>
+    <header class="header">
+        <div class="header-container">
+            <nav class="navigation" aria-label="Navegacion">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li> 
+                    <li class="nav-item"><a href="#mobiliario" class="nav-link">Mobiliario</a></li>  
+                    <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>                                   
+                </ul>         
+            </nav>
+        </div>                   
+    </header>
+
+    <main>
+        <!-- SECCIÓN DE INICIO -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-image-container"> 
+                        <img src="Principal.png" alt="Muebles de calidad para tu hogar" class="hero-image">
+                        <div class="image-overlay"></div>
+                    </div>
+                    <div>
+                        <h1 class="hero-title">Transforma tu hogar con estilo</h1>
+                        <p class="hero-subtitle">Muebles que cuentan tu historia</p>
+                        <p class="hero-description">Descubre la perfecta armonía entre diseño, confort y calidad en cada rincón de tu espacio. Empresa situada en Moncófar (Castellón) especializada en muebles actuales y contemporáneos. Ofrecemos todo tipo de muebles, así como una gran exposición de colchones y ropa de cama.</p>  
+                        <div class="hero-cta">
+                            <a href="#mobiliario" class="btn btn-primary">Ver colección</a>
+                            <a href="#contacto" class="btn btn-secondary">Contactar</a>
+                        </div>
+                    </div>  
+                </div> 
+            </div>
+        </section>
+           
+        <!-- SECCIÓN DE UBICACIÓN -->
+        <section class="location-section">
+            <div class="container">
+                <div class="location-content">
+                    <div class="location-info">   
+                        <h2 class="section-title">Visítanos en Moncófar</h2>  
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <p>Calle Onda 8, 12593 Moncófar, Castellón</p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <p>+34 524 403 902</p>
+                            </div>  
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <p>info@mueblesmoncofar.es</p>
+                            </div>
+                        </div>  
+                    </div>
+                    <div class="map-container">
+                        <div class="map-wrapper">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3065.0583478825174!2d-0.14450462379477436!3d39.805682971544364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd601aa56ff13d55%3A0xf555e98d654acf52!2zQy4gT25kYSwgOCwgMTI1OTMgTW9uY8OzZmFrLCBDYXN0ZWxsw7Nu!5e0!3m2!1ses!2ses!4v1756804444354!5m2!1ses!2ses" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="responsive-map">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+  
+        <!-- SECCIÓN DE MOBILIARIO -->
+        <section id="mobiliario" class="products-section">
+            <div class="container">
+                <h2 class="section-title">Nuestro Mobiliario</h2>
+                
+                <div class="products-grid">
+                    <!-- Producto 1 - Cómoda Moderna -->
+                    <article class="product-card">
+                        <div class="gallery-container" id="gallery-comoda">
+                            <div class="gallery-slides" style="transform: translateX(-100%);">
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/kullen-comoda-5-cajones-blanco__0778067_pe758824_s5.jpg?f=xl" alt="Cómoda moderna vista frontal">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/kullen-comoda-5-cajones-blanco__0795346_pe766003_s5.jpg?f=xl" alt="Cómoda moderna vista lateral">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/kullen-comoda-5-cajones-blanco__1395063_pe966827_s5.jpg?f=xl" alt="Cómoda moderna detalles">
+                                </div>
+                            </div>
+                            <button class="gallery-nav gallery-prev">❮</button>
+                            <button class="gallery-nav gallery-next">❯</button>
+                            <div class="gallery-controls">
+                                <span class="gallery-dot"></span>
+                                <span class="gallery-dot active"></span>
+                                <span class="gallery-dot"></span>
+                            </div>  
+                        </div>
+    
+                        <div class="product-info">
+                            <h3 class="product-title">Cómoda Moderna</h3>
+                            <p class="product-price">€60</p>
+                            <p class="product-description">Cómoda modelo Low Cost, cuenta con un diseño clásico con 3 cajones apta para cualquier tipo de decoración gracias a su diseño atemporal y su color. Los tres cajones de está cómoda te van a dar una gran capacidad de almacenamiento en el dormitorio.</p>
+                            <ul class="product-features">
+                                <li>Modelo: Low Cost</li>
+                                <li>Material: melamina</li>
+                                <li>3 cajones</li>
+                                <li>Tiradores de aluminio</li>
+                                <li>Estilo clásico</li>
+                                <li>Diseño elegante</li>
+                                <li>Combinable</li>
+                            </ul>
+                            <button class="product-btn">Añadir al carrito</button>                   
+                        </div> 
+                    </article>
+                    
+                    <!-- Producto 2 - Dormitorio -->
+                    <article class="product-card">
+                        <div class="gallery-container" id="gallery-dormitorio">
+                            <div class="gallery-slides" style="transform: translateX(-100%);">
+                                <div class="gallery-slide">
+                                    <img src="https://bainba.com/14231-thickbox_default/cama-con-cajones-juvenil-blanca-y-madera-natural-piecero-bajo.jpg" alt="Dormitorio Elliot vista general">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://bainba.com/14235-thickbox_default/cama-con-cajones-juvenil-blanca-y-madera-natural-piecero-bajo.jpg" alt="Dormitorio Elliot detalles de cama">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://bainba.com/14233-thickbox_default/cama-con-cajones-juvenil-blanca-y-madera-natural-piecero-bajo.jpg" alt="Dormitorio Elliot estante incorporado">
+                                </div>
+                            </div>
+                            <button class="gallery-nav gallery-prev">❮</button>
+                            <button class="gallery-nav gallery-next">❯</button>
+                            <div class="gallery-controls">
+                                <span class="gallery-dot"></span>
+                                <span class="gallery-dot active"></span>
+                                <span class="gallery-dot"></span>
+                            </div>  
+                        </div>   
+                        
+                        <div class="product-info">
+                            <h3 class="product-title">Dormitorio Elliot</h3>
+                            <p class="product-price">€190</p>
+                            <p class="product-description">El conjunto de cama + estante Elliot ofrece una solución completa y funcional para tu dormitorio. Fabricado con materiales de alta calidad como tablero de partículas melaminizado, PVC y MDF.</p>  
+                            <ul class="product-features">
+                                <li>Conjunto cama + estante</li>
+                                <li>Modelo: Elliot</li>
+                                <li>Materiales: tablero de partículas melaminizado, PVC, MDF</li>
+                                <li>Estético</li>
+                                <li>Resistente</li>
+                                <li>Robusto</li>
+                                <li>Medidas cama: 65 x 188 x 96 cm (Alto x Ancho x Profundidad)</li>
+                                <li>Medidas estante: 22,5 x 180 x 19 cm (Alto x Ancho x Profundidad)</li>
+                            </ul>                                       
+                            <button class="product-btn">Añadir al carrito</button>
+                        </div>
+                    </article> 
+                    
+                    <!-- Producto 3 - Mueble de TV -->
+                    <article class="product-card">
+                        <div class="gallery-container" id="gallery-salon">
+                            <div class="gallery-slides" style="transform: translateX(-100%);">
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/besta-mueble-tv-con-puertas-efecto-roble-tinte-blanco-krukmakare-beige__1459264_pe993450_s5.jpg?f=xl" alt="Mueble de TV vista frontal">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/besta-mueble-tv-con-puertas-efecto-roble-tinte-blanco-krukmakare-beige__1451113_pe990588_s5.jpg?f=xl" alt="Mueble de TV módulo inferior">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/besta-mueble-tv-con-puertas-efecto-roble-tinte-blanco-krukmakare-beige__1482360_pe1000982_s5.jpg?f=xl" alt="Mueble de TV estantería">
+                                </div>
+                            </div>
+                            <button class="gallery-nav gallery-prev">❮</button>
+                            <button class="gallery-nav gallery-next">❯</button>
+                            <div class="gallery-controls">
+                                <span class="gallery-dot"></span>
+                                <span class="gallery-dot active"></span>
+                                <span class="gallery-dot"></span>
+                            </div> 
+                        </div>   
+                        
+                        <div class="product-info">
+                            <h3 class="product-title">Mueble de TV Home</h3>
+                            <p class="product-price">€145</p>
+                            <p class="product-description">Este mueble de salón-comedor compuesto por 3 piezas, es ideal como mueble para el televisor. El mueble está formado por un bajo de TV de dos metros para almacenaje, con 4 puertas y estante interior.</p>
+                            <ul class="product-features">
+                                <li>Composición de salón</li>
+                                <li>Modelo: Home</li>
+                                <li>Material: melamina de alta calidad</li>
+                                <li>Perfecto para colocar la televisión</li>
+                                <li>Gran espacio de almacenaje</li>
+                                <li>De gran calidad</li>
+                                <li>Diseño moderno</li>
+                            </ul>                                         
+                            <button class="product-btn">Añadir al carrito</button>
+                        </div>
+                    </article> 
+                    
+                    <!-- Producto 4 - Comedor -->
+                    <article class="product-card">
+                        <div class="gallery-container" id="gallery-comedor">
+                            <div class="gallery-slides" style="transform: translateX(-100%);">
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/skansnas-lisabo-mesa-4-sillas-haya-clara-fresno-tallmyra-blanco-negro__1292852_pe935103_s5.jpg?f=xl" alt="Mesa de comedor cerrada">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/skansnas-lisabo-mesa-4-sillas-haya-clara-fresno-tallmyra-blanco-negro__1365433_pe956332_s5.jpg?f=xl" alt="Mesa de comedor extensión 1">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://www.ikea.com/es/es/images/products/skansnas-lisabo-mesa-4-sillas-haya-clara-fresno-tallmyra-blanco-negro__1292851_pe935104_s5.jpg?f=xl" alt="Mesa de comedor extensión 2">
+                                </div>
+                            </div>
+                            <button class="gallery-nav gallery-prev">❮</button>
+                            <button class="gallery-nav gallery-next">❯</button>
+                            <div class="gallery-controls">
+                                <span class="gallery-dot"></span>
+                                <span class="gallery-dot active"></span>
+                                <span class="gallery-dot"></span>
+                            </div> 
+                        </div>   
+                        
+                        <div class="product-info">
+                            <h3 class="product-title">Mesa de Comedor Práctico</h3>
+                            <p class="product-price">€132</p>
+                            <p class="product-description">Esta mesa extensible para el comedor modelo Practico podrás extenderla en dos posiciones, que te permitirá disfrutar de tu familia y tus amigos, aunque no tengas mucho espacio.</p>
+                            <ul class="product-features">
+                                <li>Mesa de comedor</li>
+                                <li>Modelo: Practico</li>
+                                <li>Material: melamina de alta calidad</li>
+                                <li>Sistema extensible de 2 posiciones</li>
+                                <li>Gran calidad</li>
+                                <li>Diseño limpio</li>
+                            </ul>                                       
+                            <button class="product-btn">Añadir al carrito</button>
+                        </div>
+                    </article>     
+                </div>
+            </div>
+        </section>
+      
+      
+      
+      
+      
+      
+  
+        <!-- SECCIÓN DE CONTACTO -->
+        <section id="contacto" class="location-section">
+            <div class="container">
+                <h2 class="section-title">Contacto</h2>
+                <div class="location-content">
+                    <div class="location-info">   
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <p><strong>Dirección:</strong> Calle Onda 8, 12593 Moncofa (Castellón)</p>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>      
+                                <p><strong>Teléfono:</strong> (+34) 524403902</p>
+                            </div> 
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i> 
+                                <p><strong>Email:</strong> info@mueblesmoncofar.es</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Escríbenos</h3> 
+                        <form action="#" method="post">  
+                            <div class="form-group">
+                                <label for="nombre">Nombre:</label>
+                                <input type="text" id="nombre" name="nombre" required="">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" required="">
+                            </div>
+                            <div class="form-group">
+                                <label for="telefono">Móvil:</label>
+                                <input type="tel" id="telefono" name="telefono" required="">
+                            </div>
+                            <div class="form-group">
+                                <label for="mensaje">Mensaje:</label>
+                                <textarea id="mensaje" name="mensaje" rows="5" required=""></textarea>
+                            </div>
+                            <button type="submit" class="product-btn">Enviar mensaje</button>
+                        </form>
+                    </div>
+                </div>
+            </div>     
+        </section>
+  
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3 class="footer-title">Información legal</h3>
+                    <div class="legal-links">
+                        <button class="legal-link" data-target="aviso-content">Aviso Legal</button>
+                        <button class="legal-link" data-target="privacidad-content">Política de privacidad</button>
+                    </div>
+                    
+                    <div id="aviso-content" class="legal-content" style="display: none;">   
+                        <h4>Aviso Legal</h4>
+                        <p>De acuerdo con el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSICE) a continuación se detallan los datos identificativos de la empresa la cual es responsable único y exclusivo en relación a la veracidad de la información contenida en la página web en cuanto a los textos, fotografías, logotipos, cupones, productos, servicios e imágenes visualizadas:</p>      
+                        <div class="company-info">
+                            <p><strong>Razón social:</strong> Muebles Moncofar S.L.</p>
+                            <p><strong>NIF:</strong> B23XXX</p>
+                            <p><strong>Dirección:</strong> Calle Onda 8, 12593 Moncofa (Castellón)</p>
+                            <p><strong>Teléfono:</strong> +34524403902</p>
+                            <p><strong>Email:</strong> info@mueblesmoncofar.es</p> 
+                        </div>
+                    </div>              
+                    
+                    <div id="privacidad-content" class="legal-content" style="display: none;">
+                        <h4>Política de Privacidad</h4>
+                        <p><strong>Términos y condiciones de uso</strong></p>
+                        <p>El acceso a esta página web atribuye la condición de USUARIO, quien accede voluntariamente a este sitio web. El mero acceso no implica el establecimiento de ningún tipo de relación comercial entre el USUARIO y Muebles Moncofar S.L.</p>
+                        <p><strong>Responsable del tratamiento</strong></p>
+                        <div class="company-info">
+                            <p><strong>Razón social:</strong> Muebles Moncofar S.L.</p>
+                            <p><strong>NIF/CIF:</strong> B23XXX</p>
+                            <p><strong>Dirección:</strong> Calle Onda 8, 12593 Moncofa (Castellón)</p>
+                            <p><strong>Correo:</strong> info@mueblesmoncofar.es</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-container">
+                    <p>© 2024 Muebles Moncofar. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+<script>
+        // Función para inicializar las galerías de productos
+        function initGalleries() {
+            // Seleccionar todas las galerías
+            const galleries = document.querySelectorAll('.gallery-container');
+            
+            galleries.forEach(gallery => {
+                const slides = gallery.querySelector('.gallery-slides');
+                const slidesCount = slides.children.length;
+                const prevBtn = gallery.querySelector('.gallery-prev');
+                const nextBtn = gallery.querySelector('.gallery-next');
+                const dots = gallery.querySelectorAll('.gallery-dot');
+                let currentSlide = 0;
+                
+                // Función para mostrar una slide específica
+                function showSlide(index) {
+                    // Asegurarse de que el índice esté dentro de los límites
+                    if (index < 0) {
+                        index = slidesCount - 1;
+                    } else if (index >= slidesCount) {
+                        index = 0;
+                    }
+                    
+                    // Mover el contenedor de slides
+                    slides.style.transform = `translateX(-${index * 100}%)`;
+                    
+                    // Actualizar los dots
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                    
+                    currentSlide = index;
+                }
+                
+                // Event listeners para los botones de navegación
+                prevBtn.addEventListener('click', () => {
+                    showSlide(currentSlide - 1);
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    showSlide(currentSlide + 1);
+                });
+                
+                // Event listeners para los dots
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        showSlide(index);
+                    });
+                });
+                
+                // Iniciar el cambio automático de slides cada 5 segundos
+                setInterval(() => {
+                    showSlide(currentSlide + 1);
+                }, 5000);
+            });
+        }
+        
+        // Función para los acordeones legales
+        function initLegalAccordions() {
+            const legalLinks = document.querySelectorAll('.legal-link');
+            
+            legalLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetId = link.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    
+                    // Ocultar todos los contenidos legales
+                    document.querySelectorAll('.legal-content').forEach(content => {
+                        if (content.id !== targetId) {
+                            content.style.display = 'none';
+                        }
+                    });
+                    
+                    // Mostrar u ocultar el contenido objetivo
+                    if (targetContent.style.display === 'block') {
+                        targetContent.style.display = 'none';
+                    } else {
+                        targetContent.style.display = 'block';
+                    }
+                });
+            });
+        }
+        
+        // Inicializar todo cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', () => {
+            initGalleries();
+            initLegalAccordions();
+        });
+    </script> 
+
+
+</body></html>
